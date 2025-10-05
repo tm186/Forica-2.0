@@ -1,0 +1,356 @@
+/* Dashboard Specific Styles */
+.dashboard-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  min-height: calc(100vh - 200px);
+}
+
+.dashboard-container {
+  width: 100%;
+}
+
+.dashboard-title {
+  font-size: 2.5rem;
+  color: var(--earth-accent);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.dashboard-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+/* Query Section */
+.query-section {
+  background-color: var(--earth-brown);
+  border: 1px solid var(--earth-tan);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.weather-form {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+
+/* Location Helper */
+.location-helper {
+  text-align: center;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--earth-tan);
+}
+
+.helper-text {
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+/* Loading Section */
+.loading-section {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.loading-text {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+
+/* Results Section */
+.results-section {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.results-title {
+  font-size: 2rem;
+  color: var(--earth-accent);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* Results Summary */
+.results-summary {
+  margin-bottom: 2rem;
+}
+
+.summary-title {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.summary-label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.summary-value {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Weather Cards */
+.weather-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.weather-card {
+  text-align: center;
+  padding: 2rem;
+}
+
+.card-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.card-value {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--earth-accent);
+  margin-bottom: 0.5rem;
+}
+
+.card-unit {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Data Table */
+.data-table-container {
+  margin-bottom: 2rem;
+}
+
+.table-title {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--earth-tan);
+}
+
+.data-table th {
+  background-color: var(--earth-tan);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.data-table tr:hover {
+  background-color: var(--earth-tan);
+}
+
+.data-table td {
+  color: var(--text-secondary);
+}
+
+/* Likelihood Analysis */
+.likelihood-analysis {
+  margin-bottom: 2rem;
+}
+
+.analysis-title {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.likelihood-content {
+  display: grid;
+  gap: 1rem;
+}
+
+.likelihood-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background-color: var(--earth-tan);
+  border-radius: 8px;
+}
+
+.likelihood-label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.likelihood-bar {
+  flex: 1;
+  height: 24px;
+  background-color: var(--earth-dark);
+  border-radius: 12px;
+  margin: 0 1rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.likelihood-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--earth-green), var(--earth-accent));
+  border-radius: 12px;
+  transition: width 1s ease-out;
+}
+
+.likelihood-value {
+  font-weight: bold;
+  color: var(--earth-accent);
+  min-width: 60px;
+  text-align: right;
+}
+
+/* Error Section */
+.error-section {
+  text-align: center;
+  padding: 2rem;
+}
+
+.error-card {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.error-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.error-title {
+  font-size: 1.8rem;
+  color: var(--danger);
+  margin-bottom: 1rem;
+}
+
+.error-message {
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dashboard-main {
+    padding: 1rem;
+  }
+
+  .dashboard-title {
+    font-size: 2rem;
+  }
+
+  .query-section {
+    padding: 1.5rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .weather-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .likelihood-item {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .likelihood-bar {
+    width: 100%;
+    margin: 0.5rem 0;
+  }
+
+  .likelihood-value {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-title {
+    font-size: 1.75rem;
+  }
+
+  .card-value {
+    font-size: 2rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.9rem;
+  }
+}

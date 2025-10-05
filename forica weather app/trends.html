@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trends - FORICA</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/trends.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">🌍</span>
+                <span class="brand-name">FORICA</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="trends.html" class="nav-link active">Trends</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="trends-main">
+        <div class="trends-container">
+            <h1 class="trends-title">Historical Weather Trends</h1>
+            <p class="trends-subtitle">Explore long-term weather patterns and climate trends</p>
+
+            <div class="query-section">
+                <form id="trendsForm" class="trends-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="trendLatitude" class="form-label">Latitude</label>
+                            <input 
+                                type="number" 
+                                id="trendLatitude" 
+                                class="form-input" 
+                                placeholder="e.g., 40.7128"
+                                step="0.0001"
+                                min="-90"
+                                max="90"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="trendLongitude" class="form-label">Longitude</label>
+                            <input 
+                                type="number" 
+                                id="trendLongitude" 
+                                class="form-input" 
+                                placeholder="e.g., -74.0060"
+                                step="0.0001"
+                                min="-180"
+                                max="180"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="trendYear" class="form-label">Year</label>
+                            <input 
+                                type="number" 
+                                id="trendYear" 
+                                class="form-input" 
+                                placeholder="e.g., 2024"
+                                min="1981"
+                                max="2024"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="trendParam" class="form-label">Weather Parameter</label>
+                            <select id="trendParam" class="form-select" required>
+                                <option value="">Select a parameter</option>
+                                <option value="T2M">Temperature (2m)</option>
+                                <option value="T2M_MAX">Maximum Temperature</option>
+                                <option value="T2M_MIN">Minimum Temperature</option>
+                                <option value="PRECTOTCORR">Precipitation</option>
+                                <option value="WS2M">Wind Speed (2m)</option>
+                                <option value="RH2M">Relative Humidity</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-submit">
+                        Analyze Trends
+                    </button>
+                </form>
+
+                <div class="location-helper">
+                    <p class="helper-text">Don't know your coordinates?</p>
+                    <button type="button" id="useTrendLocation" class="btn btn-secondary">
+                        Use Current Location
+                    </button>
+                </div>
+            </div>
+
+            <div id="trendLoadingSection" class="loading-section" style="display: none;">
+                <div class="spinner"></div>
+                <p class="loading-text">Analyzing historical trends...</p>
+            </div>
+
+            <div id="trendResultsSection" class="results-section" style="display: none;">
+                <h2 class="results-title">Trend Analysis Results</h2>
+                
+                <div class="results-summary card">
+                    <h3 class="summary-title">Analysis Summary</h3>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="summary-label">Location:</span>
+                            <span class="summary-value" id="trendResultCoords">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Year:</span>
+                            <span class="summary-value" id="trendResultYear">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Parameter:</span>
+                            <span class="summary-value" id="trendResultParam">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container card">
+                    <h3 class="chart-title">Annual Trend Visualization</h3>
+                    <canvas id="trendChart"></canvas>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card card">
+                        <div class="stat-icon">📊</div>
+                        <h3 class="stat-title">Annual Average</h3>
+                        <p class="stat-value" id="annualAvg">-</p>
+                        <p class="stat-unit" id="annualUnit">-</p>
+                    </div>
+                    <div class="stat-card card">
+                        <div class="stat-icon">🔥</div>
+                        <h3 class="stat-title">Highest Value</h3>
+                        <p class="stat-value" id="highestValue">-</p>
+                        <p class="stat-unit" id="highestUnit">-</p>
+                    </div>
+                    <div class="stat-card card">
+                        <div class="stat-icon">❄️</div>
+                        <h3 class="stat-title">Lowest Value</h3>
+                        <p class="stat-value" id="lowestValue">-</p>
+                        <p class="stat-unit" id="lowestUnit">-</p>
+                    </div>
+                    <div class="stat-card card">
+                        <div class="stat-icon">📈</div>
+                        <h3 class="stat-title">Variability</h3>
+                        <p class="stat-value" id="variability">-</p>
+                        <p class="stat-unit" id="variabilityUnit">-</p>
+                    </div>
+                </div>
+
+                <div class="monthly-analysis card">
+                    <h3 class="analysis-title">Monthly Breakdown</h3>
+                    <div id="monthlyContent" class="monthly-content">
+                    </div>
+                </div>
+
+                <div class="insights-section card">
+                    <h3 class="insights-title">Key Insights</h3>
+                    <div id="insightsContent" class="insights-content">
+                    </div>
+                </div>
+            </div>
+
+            <div id="trendErrorSection" class="error-section" style="display: none;">
+                <div class="error-card card">
+                    <div class="error-icon">⚠️</div>
+                    <h3 class="error-title">Error</h3>
+                    <p class="error-message" id="trendErrorMessage"></p>
+                    <button class="btn btn-primary" onclick="location.reload()">Try Again</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 FORICA. Powered by NASA Earth Observation Data</p>
+        </div>
+    </footer>
+
+    <script src="scripts/navigation.js"></script>
+    <script src="scripts/trends.js"></script>
+</body>
+</html>

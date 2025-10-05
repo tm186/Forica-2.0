@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FORICA</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">🌍</span>
+                <span class="brand-name">FORICA</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+                <li><a href="trends.html" class="nav-link">Trends</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="dashboard-main">
+        <div class="dashboard-container">
+            <h1 class="dashboard-title">Weather Likelihood Dashboard</h1>
+            <p class="dashboard-subtitle">Enter your location and date to check weather probabilities</p>
+
+            <div class="query-section">
+                <form id="weatherForm" class="weather-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="latitude" class="form-label">Latitude</label>
+                            <input 
+                                type="number" 
+                                id="latitude" 
+                                class="form-input" 
+                                placeholder="e.g., 40.7128"
+                                step="0.0001"
+                                min="-90"
+                                max="90"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="longitude" class="form-label">Longitude</label>
+                            <input 
+                                type="number" 
+                                id="longitude" 
+                                class="form-input" 
+                                placeholder="e.g., -74.0060"
+                                step="0.0001"
+                                min="-180"
+                                max="180"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate" class="form-label">Start Date</label>
+                            <input 
+                                type="date" 
+                                id="startDate" 
+                                class="form-input"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate" class="form-label">End Date</label>
+                            <input 
+                                type="date" 
+                                id="endDate" 
+                                class="form-input"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weatherParam" class="form-label">Weather Parameter</label>
+                        <select id="weatherParam" class="form-select" required>
+                            <option value="">Select a parameter</option>
+                            <option value="T2M">Temperature (2m)</option>
+                            <option value="T2M_MAX">Maximum Temperature</option>
+                            <option value="T2M_MIN">Minimum Temperature</option>
+                            <option value="PRECTOTCORR">Precipitation</option>
+                            <option value="WS2M">Wind Speed (2m)</option>
+                            <option value="RH2M">Relative Humidity</option>
+                            <option value="PS">Surface Pressure</option>
+                            <option value="ALLSKY_SFC_SW_DWN">Solar Radiation</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-submit">
+                        Check Weather Likelihood
+                    </button>
+                </form>
+
+                <div id="locationHelper" class="location-helper">
+                    <p class="helper-text">Don't know your coordinates?</p>
+                    <button type="button" id="useCurrentLocation" class="btn btn-secondary">
+                        Use Current Location
+                    </button>
+                </div>
+            </div>
+
+            <div id="loadingSection" class="loading-section" style="display: none;">
+                <div class="spinner"></div>
+                <p class="loading-text">Fetching weather data from NASA...</p>
+            </div>
+
+            <div id="resultsSection" class="results-section" style="display: none;">
+                <h2 class="results-title">Weather Analysis Results</h2>
+                
+                <div class="results-summary card">
+                    <h3 class="summary-title">Location Summary</h3>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="summary-label">Coordinates:</span>
+                            <span class="summary-value" id="resultCoords">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Date Range:</span>
+                            <span class="summary-value" id="resultDates">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Parameter:</span>
+                            <span class="summary-value" id="resultParam">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weather-cards">
+                    <div class="weather-card card">
+                        <div class="card-icon">🌡️</div>
+                        <h3 class="card-title">Average Value</h3>
+                        <p class="card-value" id="avgValue">-</p>
+                        <p class="card-unit" id="avgUnit">-</p>
+                    </div>
+                    <div class="weather-card card">
+                        <div class="card-icon">📈</div>
+                        <h3 class="card-title">Maximum</h3>
+                        <p class="card-value" id="maxValue">-</p>
+                        <p class="card-unit" id="maxUnit">-</p>
+                    </div>
+                    <div class="weather-card card">
+                        <div class="card-icon">📉</div>
+                        <h3 class="card-title">Minimum</h3>
+                        <p class="card-value" id="minValue">-</p>
+                        <p class="card-unit" id="minUnit">-</p>
+                    </div>
+                </div>
+
+                <div class="data-table-container card">
+                    <h3 class="table-title">Daily Weather Data</h3>
+                    <div class="table-wrapper">
+                        <table class="data-table" id="dataTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="likelihood-analysis card">
+                    <h3 class="analysis-title">Condition Likelihood</h3>
+                    <div id="likelihoodContent" class="likelihood-content">
+                    </div>
+                </div>
+            </div>
+
+            <div id="errorSection" class="error-section" style="display: none;">
+                <div class="error-card card">
+                    <div class="error-icon">⚠️</div>
+                    <h3 class="error-title">Error</h3>
+                    <p class="error-message" id="errorMessage"></p>
+                    <button class="btn btn-primary" onclick="location.reload()">Try Again</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 FORICA. Powered by NASA Earth Observation Data</p>
+        </div>
+    </footer>
+
+    <script src="scripts/navigation.js"></script>
+    <script src="scripts/dashboard.js"></script>
+</body>
+</html>
